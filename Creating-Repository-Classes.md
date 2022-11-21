@@ -45,10 +45,12 @@ public class PersonRepository : DbRepository<Person> {
 
 
 ```csharp
+//[Table("DatabaseTableName")]
 public class Person {
     [Autonumber]
     public int ID { get; set; }
 
+    //[ColumnMap("DatabaseColumnName")]
     public string DisplayName { get; set; }
 
     public DateTime CreatedOn { get; set; }
