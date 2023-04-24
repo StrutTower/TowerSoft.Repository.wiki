@@ -70,7 +70,7 @@ public class Person {
     [Autonumber]
     public int ID { get; set; }
 
-    //[ColumnMap("DatabaseColumnName")] // Use the ColumnMap or Column attribut if the column name doesn't match the property name
+    //[ColumnMap("DatabaseColumnName")] // Use the ColumnMap or Column attribute if the column name doesn't match the property name
     public string DisplayName { get; set; }
 
     public DateTime CreatedOn { get; set; }
