@@ -20,17 +20,37 @@ public class Person {
 
 ```csharp
 public class PersonRepository : DbRepository<Person> {
-    public PersonRepository(UnitOfWork uow) : base(uow.DbAdapter, GetMaps()) { }
+    public PersonRepository(UnitOfWork uow) : base(uow.DbAdapter, "databaseTableName", GetMaps()) { }
 
     private static ICollection<IMap>() {
-        new AutonumberMap("ID"),
-        new Map("DisplayName"),
-        new Map("CreatedOn"),
-        new Map("DateOfBirth"),
-        new Map("IsActive")
+        return new[] {
+            new AutonumberMap("ID"),
+            new Map("DisplayName"),
+            new Map("CreatedOn"),
+            new Map("DateOfBirth"),
+            new Map("IsActive")
+        };
 
         // If the C# property doesn't match the database column name then the second parameter can be used
         // new Map("PropertyName", "DatabaseColumnName")
+    }
+}
+```
+
+```csharp
+public class PersonRepository : DbRepository<Person> {
+    public PersonRepository(UnitOfWork uow) : base(uow.DbAdapter, GetMaps()) { }
+
+    private static List<IMap>() {
+        return new MapBUilder<Person>()
+            .AutonumberMap(x => x.ID)
+            .Map(x => x.DisplayName),
+            .Map(x => x.CreatedOn),
+            .Map(x => x.DateOfBirth),
+            .Map(x => x.IsActive);
+
+        // If the C# property doesn't match the database column name then the second parameter can be used
+        // .Map(x => x.DisplayName, "DatabaseColumnName")
     }
 }
 ```
@@ -45,12 +65,12 @@ public class PersonRepository : DbRepository<Person> {
 
 
 ```csharp
-//[Table("DatabaseTableName")]
+//[Table("DatabaseTableName")] // Use the Table attribute if the table name does not match the domain object name
 public class Person {
     [Autonumber]
     public int ID { get; set; }
 
-    //[ColumnMap("DatabaseColumnName")]
+    //[ColumnMap("DatabaseColumnName")] // Use the ColumnMap or Column attribut if the column name doesn't match the property name
     public string DisplayName { get; set; }
 
     public DateTime CreatedOn { get; set; }
