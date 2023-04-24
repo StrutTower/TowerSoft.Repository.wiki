@@ -1,8 +1,10 @@
-There are 3 ways to initialize a repository class. 
+There are 3 ways to initialize a repository class.
 
 - Manually writing out the database mapping in the repository [Some text](#manual-mapping)
 - Using the property names and data attributes of the domain object [Some text](#property-names)
 - Using an [[EntityMap]] class to define the mapping [Some text](#entity-maps)
+
+The method that is used is based on the values passed to the base class.
 
 For the example I'll use a basic person object:
 
@@ -37,12 +39,13 @@ public class PersonRepository : DbRepository<Person> {
 }
 ```
 
+The MapBuilder class can be used to help create the maps with strongly-typed property names
 ```csharp
 public class PersonRepository : DbRepository<Person> {
     public PersonRepository(UnitOfWork uow) : base(uow.DbAdapter, GetMaps()) { }
 
     private static List<IMap>() {
-        return new MapBUilder<Person>()
+        return new MapBuilder<Person>()
             .AutonumberMap(x => x.ID)
             .Map(x => x.DisplayName),
             .Map(x => x.CreatedOn),
