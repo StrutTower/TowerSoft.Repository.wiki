@@ -1,8 +1,8 @@
 There are 3 ways to initialize a repository class.
 
-- Manually writing out the database mapping in the repository [Some text](#manual-mapping)
-- Using the property names and data attributes of the domain object [Some text](#property-names)
-- Using an [[EntityMap]] class to define the mapping [Some text](#entity-maps)
+- Manually writing out the database mapping in the repository [Manual Mapping](#manual-mapping)
+- Using the property names and data attributes of the domain object [Property Names](#property-names)
+- Using an [[EntityMap]] class to define the mapping [Entity Maps](#entity-maps)
 
 The method that is used is based on the values passed to the base class.
 
