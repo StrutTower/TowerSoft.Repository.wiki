@@ -42,7 +42,7 @@ public class PersonRepository : DbRepository<Person> {
 The MapBuilder class can be used to help create the maps with strongly-typed property names
 ```csharp
 public class PersonRepository : DbRepository<Person> {
-    public PersonRepository(UnitOfWork uow) : base(uow.DbAdapter, GetMaps()) { }
+    public PersonRepository(UnitOfWork uow) : base(uow.DbAdapter, "databaseTableName", GetMaps()) { }
 
     private static List<IMap>() {
         return new MapBuilder<Person>()
