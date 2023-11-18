@@ -3,8 +3,6 @@ Start by installing the Nuget package for the database you will be connecting to
 - MySQL - `Install-Package TowerSoft.Repository.MySql`
 - SQL Server - `Install-Package TowerSoft.Repository.MicrosoftSql`
 - SQLite - `Install-Package TowerSoft.Repository.SQLite`
-- InterSystems Caché - _Not on the public Nuget feed_
-- InterSystems IRIS - _Not on the public Nuget feed_
 
 Next, create the UnitOfWork class. This handles the connection to the database. I normally create this in the Repository folder of my class library project.
 
