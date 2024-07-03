@@ -2,7 +2,7 @@ There are 3 ways to initialize a repository class.
 
 - Manually writing out the database mapping in the repository [Manual Mapping](#manual-mapping)
 - Using the property names and data attributes of the domain object [Property Names](#property-names)
-- Using an [[EntityMap]] class to define the mapping [Entity Maps](#entity-maps)
+- Using an EntityMap class to define the mapping [Entity Maps](#entity-maps)
 
 The method that is used is based on the values passed to the base class.
 
@@ -88,3 +88,21 @@ public class Person {
 ```
 
 ## Entity Maps
+
+Entity maps allow you to configure the data mappings in a separate file if you want to keep you domain and repository classes clear of the mapping data.
+
+```csharp
+public class PersonEntityMap : EntityMap<Person> {
+    public PersonEntityMap() : base("Person") { }
+
+    public override IEnumerable<IMap> GetMaps() {
+        return new[] {
+            MapProperty(x => x.ID).AsAutonumber().ToSameName(),
+            MapProperty(x => x.DisplayName).ToSameName(),
+            MapProperty(x => x.CreatedOn).ToSameName(),
+            MapProperty(x => x.DateOfBirth).ToSameName(),
+            MapProperty(x => x.IsActive).ToSameName()
+        };
+    }
+}
+```
