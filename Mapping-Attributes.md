@@ -1,6 +1,6 @@
 When using the Property Name method for initializing a repository, attributes can be used on the class and properties to configure the database mapping.
 
-## [TableName("databaseTableName")]
+## [TableName]
 The TableNameAttribute can be used to manually set the name of the database table if the name doesn't match the class name
 
 Placement: Class
