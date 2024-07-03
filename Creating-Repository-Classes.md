@@ -115,4 +115,4 @@ public class PersonEntityMap : EntityMap<Person> {
 }
 ```
 
-[Creating Database Queries]
+[[Creating Database Queries]]
