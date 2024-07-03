@@ -92,6 +92,12 @@ public class Person {
 Entity maps allow you to configure the data mappings in a separate file if you want to keep you domain and repository classes clear of the mapping data.
 
 ```csharp
+public class PersonRepository : DbRepository<Person> {
+    public PersonRepository(UnitOfWork uow) : base(uow.DbAdapter, new PersonEntityMap()) { }
+}
+```
+
+```csharp
 public class PersonEntityMap : EntityMap<Person> {
     public PersonEntityMap() : base("Person") { }
 
