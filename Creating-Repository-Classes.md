@@ -63,6 +63,8 @@ public class PersonRepository : DbRepository<Person> {
 
 ## Property Names
 
+This method using the names of the property on the domain object and attributes to define the database mapping. Check [[Mapping Attributes]] to see all available attributes.
+
 ```csharp
 public class PersonRepository : DbRepository<Person> {
     public PersonRepository(UnitOfWork uow) : base(uow.DbAdapter) { }
