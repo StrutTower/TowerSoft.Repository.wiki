@@ -20,6 +20,26 @@ public class Person {
 
 ## Manual Mapping
 
+The MapBuilder class can be used to help create the maps with strongly-typed property names
+```csharp
+public class PersonRepository : DbRepository<Person> {
+    public PersonRepository(UnitOfWork uow) : base(uow.DbAdapter, "databaseTableName", GetMaps()) { }
+
+    private static List<IMap>() {
+        return new MapBuilder<Person>()
+            .AutonumberMap(x => x.ID)
+            .Map(x => x.DisplayName),
+            .Map(x => x.CreatedOn),
+            .Map(x => x.DateOfBirth),
+            .Map(x => x.IsActive);
+
+        // If the C# property doesn't match the database column name then the second parameter can be used
+        // .Map(x => x.DisplayName, "DatabaseColumnName")
+    }
+}
+```
+
+Maps can be created directly but the MapBuilder is the suggested method since the property names are strongly-typed.
 ```csharp
 public class PersonRepository : DbRepository<Person> {
     public PersonRepository(UnitOfWork uow) : base(uow.DbAdapter, "databaseTableName", GetMaps()) { }
@@ -39,24 +59,7 @@ public class PersonRepository : DbRepository<Person> {
 }
 ```
 
-The MapBuilder class can be used to help create the maps with strongly-typed property names
-```csharp
-public class PersonRepository : DbRepository<Person> {
-    public PersonRepository(UnitOfWork uow) : base(uow.DbAdapter, "databaseTableName", GetMaps()) { }
 
-    private static List<IMap>() {
-        return new MapBuilder<Person>()
-            .AutonumberMap(x => x.ID)
-            .Map(x => x.DisplayName),
-            .Map(x => x.CreatedOn),
-            .Map(x => x.DateOfBirth),
-            .Map(x => x.IsActive);
-
-        // If the C# property doesn't match the database column name then the second parameter can be used
-        // .Map(x => x.DisplayName, "DatabaseColumnName")
-    }
-}
-```
 
 ## Property Names
 
