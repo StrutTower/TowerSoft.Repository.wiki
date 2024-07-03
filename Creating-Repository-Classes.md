@@ -68,12 +68,12 @@ public class PersonRepository : DbRepository<Person> {
 
 
 ```csharp
-//[Table("DatabaseTableName")] // Use the Table attribute if the table name does not match the domain object name
+//[TableName("DatabaseTableName")] // Use the TableNameAttribute if the table name does not match the domain object name
 public class Person {
     [Autonumber]
     public int ID { get; set; }
 
-    //[ColumnMap("DatabaseColumnName")] // Use the ColumnMap or Column attribute if the column name doesn't match the property name
+    //[ColumnMap("DatabaseColumnName")] // Use the ColumnMap attribute if the column name doesn't match the property name
     public string DisplayName { get; set; }
 
     public DateTime CreatedOn { get; set; }
