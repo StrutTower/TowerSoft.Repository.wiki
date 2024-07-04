@@ -16,6 +16,10 @@ Welcome to the TowerSoft.Repository wiki!
 - [[Updating Entities in a Database]]
 - [[Removing Entities from a Database]]
 
------
+## Other Info
 
 - [[Using DbRepositoryKey]]
+
+## Updates
+
+- [[Version v4.0.0]]
