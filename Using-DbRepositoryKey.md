@@ -10,9 +10,13 @@ public class PersonRepository : DbRepositoryKey<Person, int> {
 } 
 ```
 
+The primary key will be detected from the database mappings. If you have multiple primary keys it will throw an exception.
+
 The following methods are provided by DbRepositoryKey:
 
-GetByID()
-
-GetByIDs()
-GetAllDictionary()
+- GetByID()
+  - Creates a query to pull an entity by the primary key. It will work with your primary key even if it's not called ID. I just used ID because is more concise.
+- GetByIDs()
+  - Similar to GetByID but you can supplied an array of IDs and it will build a IN statement query to pull the entities
+- GetAllDictionary()
+  - Return all entities in a dictionary with the primary key as the key of the dictionary.
