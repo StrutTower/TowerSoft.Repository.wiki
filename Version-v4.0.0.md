@@ -15,4 +15,4 @@
 
 ## New Features
 
-Added DbRepositoryKey. More detail here: [[Using DbRepositoryKey]]
+Added DbRepositoryKey. More details here: [[Using DbRepositoryKey]]
