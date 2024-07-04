@@ -14,9 +14,9 @@ The primary key will be detected from the database mappings. If you have multipl
 
 The following methods are provided by DbRepositoryKey:
 
-- GetByID() and GetByIDAsync()
+- __GetByID()__ and __GetByIDAsync()__
   - Creates a query to pull an entity by the primary key. It will work with your primary key even if it's not called ID. I just used ID because is more concise.
-- GetByIDs() and GetByIDsAsync()
+- __GetByIDs()__ and __GetByIDsAsync()__
   - Similar to GetByID but you can supplied an array of IDs and it will build a IN statement query to pull the entities
-- GetAllDictionary() and GetAllDictionaryAsync()
+- __GetAllDictionary()__ and __GetAllDictionaryAsync()__
   - Return all entities in a dictionary with the primary key as the key of the dictionary.
