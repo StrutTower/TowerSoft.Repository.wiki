@@ -1,6 +1,7 @@
 ## Breaking Changes
+Version 4 has two breaking changes. 
 
-1. Version 4 has a couple of breaking changes. All references to System.ComponentModel have to removed. The following attributes have been added to replace the ones that were used:
+1. All references to System.ComponentModel have to removed. The following attributes have been added to replace the ones that were used:
 
 | Old Attribute | New Attribute | Description |
 |---------------|---------------|-------------|
