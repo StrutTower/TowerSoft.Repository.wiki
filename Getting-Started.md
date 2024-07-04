@@ -26,4 +26,6 @@ public class UnitOfWork : UnitOfWorkBase {
 }
 ```
 
+The UnitOfWork should then be added to your dependency injection services.
+
 [[Creating Repository Classes]]
