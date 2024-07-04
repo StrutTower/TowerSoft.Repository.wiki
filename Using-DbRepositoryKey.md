@@ -12,7 +12,7 @@ public class PersonRepository : DbRepositoryKey<Person, int> {
 
 The primary key will be detected from the database mappings. If you have multiple primary keys it will throw an exception.
 
-The following methods are provided by DbRepositoryKey:
+The following methods are provided by DbRepositoryKey and their async counterparts:
 
 - GetByID()
   - Creates a query to pull an entity by the primary key. It will work with your primary key even if it's not called ID. I just used ID because is more concise.
