@@ -26,6 +26,7 @@ public class UnitOfWork : UnitOfWorkBase {
 }
 ```
 
-The UnitOfWork should then be added to your dependency injection services.
+> [!IMPORTANT]
+> The UnitOfWork should then be added to your dependency injection services as a scoped service so it can be easily access and automatically disposed of when a request is finished.
 
 [[Creating Repository Classes]]
